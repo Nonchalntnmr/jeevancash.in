@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JeevanCash — Work that builds credit</title>
+  <meta name="description" content="JeevanCash turns verified daily work into credit. Attendance → Trust Score → Better pay & microloans. Partner-ready with NGOs, Bandhan Bank, and Pine Labs." />
+  <style>
+    :root{
+      --bg:#0b0f13; --panel:#11161d; --muted:#9fb0c1; --text:#e8f0f7; --brand:#36e2b4; --brand-2:#67b8ff; --danger:#ff6b6b; --ok:#80ffb2;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b0f13,#0a0e12 60%, #0b0f13);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,'Noto Sans','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';}
+    a{color:var(--brand)}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo svg{width:34px;height:34px}
+    .wordmark{font-weight:800;letter-spacing:.3px}
+    .nav a{margin:0 10px;text-decoration:none;color:var(--muted)}
+    .cta{background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#00151b;border:none;padding:12px 18px;border-radius:12px;font-weight:700;cursor:pointer}
+    .cta:hover{filter:brightness(1.05)}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:28px 0}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#0f151c;border:1px solid #1a2430;color:var(--muted);font-size:12px}
+    .h1{font-size:40px;line-height:1.05;margin:14px 0 10px}
+    .h1 .accent{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);font-size:16px;max-width:60ch}
+    .hero .actions{display:flex;gap:12px;margin-top:16px}
+    .panel{background:linear-gradient(180deg,#10161e,#0d131a);border:1px solid #1b2835;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+    .score-card{display:grid;gap:8px}
+    .row{display:flex;align-items:center;justify-content:space-between}
+    .meter{height:10px;border-radius:999px;background:#0f2030;border:1px solid #173049;overflow:hidden}
+    .bar{height:100%;width:40%;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+    .small{font-size:12px;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+    .card{background:linear-gradient(180deg,#0f141b,#0b1016);border:1px solid #192431;border-radius:14px;padding:14px}
+    .card h4{margin:8px 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+
+    .how{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+    .step{position:relative;padding:14px;border:1px dashed #203040;border-radius:14px;background:#0b1219}
+    .numb{display:inline-block;background:#102433;border:1px solid #1e384c;color:#8fd7ff;padding:4px 8px;border-radius:999px;font-size:12px}
+
+    .sim{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=range]{width:100%}
+    .stat{padding:12px;border-radius:12px;background:#0e1a24;border:1px solid #1a2d3d}
+    .stat h3{margin:4px 0}
+
+    footer{margin-top:40px;padding:18px 0;border-top:1px solid #1a2632;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .how{grid-template-columns:1fr 1fr}
+      .sim{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="#">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#36e2b4"/>
+              <stop offset="1" stop-color="#67b8ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="56" height="56" rx="14" fill="#0e1a24" stroke="#183043"/>
+          <path d="M20 22c0 10 5 18 14 18" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M34 40l10 10l12-18" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="wordmark">JeevanCash</div>
+      </a>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="#sim">Simulator</a>
+        <a href="#partners">Partners</a>
+      </nav>
+      <button class="cta" onclick="scrollToEl('#cta')">Get Early Access</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">Verified work → Credit you can use</span>
+        <h1 class="h1">Turn daily work into a <span class="accent">Trust Score</span> that unlocks fair pay and micro-loans.</h1>
+        <p class="sub">JeevanCash links Pine Labs check-ins with lender partners to convert attendance into collateral. Workers build history. Employers reward consistency. Communities gain stable credit.</p>
+        <div class="actions">
+          <button class="cta" onclick="scrollToEl('#sim')">Try Simulator</button>
+          <button class="cta" style="background:#0f151c;color:var(--text);border:1px solid #1a2430" onclick="scrollToEl('#how')">See the Loop</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="score-card">
+          <div class="row"><strong>Trust Score</strong><span id="score">412</span></div>
+          <div class="meter"><div class="bar" id="bar" style="width:42%"></div></div>
+          <div class="small">Built from attendance, shift length, on-time starts, and supervisor confirmations.</div>
+        </div>
+        <div class="sim" id="sim">
+          <div>
+            <label>Attendance consistency (<span id="attLbl">22</span> days / 30)</label>
+            <input type="range" min="0" max="30" value="22" id="att" />
+            <label>On-time starts (<span id="ontLbl">78</span>%)</label>
+            <input type="range" min="0" max="100" value="78" id="ont" />
+            <label>Supervisor confirmations (<span id="supLbl">10</span> / month)</label>
+            <input type="range" min="0" max="30" value="10" id="sup" />
+          </div>
+          <div>
+            <div class="stat">
+              <h3>Projected credit limit</h3>
+              <div id="limit">₹18,500</div>
+            </div>
+            <div class="stat">
+              <h3>Weekly pay uplift</h3>
+              <div id="uplift">+6.5%</div>
+            </div>
+            <div class="stat">
+              <h3>Delinquency risk</h3>
+              <div id="risk">2.1% (low)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>The Loop</h2>
+      <div class="how">
+        <div class="step"><span class="numb">1</span><h4>Check-in</h4><p>Worker taps at Pine Labs device. Time + location locked.</p></div>
+        <div class="step"><span class="numb">2</span><h4>Trust Score</h4><p>Attendance, punctuality, confirmations → unified score.</p></div>
+        <div class="step"><span class="numb">3</span><h4>Offers</h4><p>Lenders see the score and push fair micro-credit in-app.</p></div>
+        <div class="step"><span class="numb">4</span><h4>Uplift</h4><p>On-time repayments + steady work raise limits & wages.</p></div>
+      </div>
+    </section>
+
+    <section id="partners">
+      <h2>Partners</h2>
+      <div class="grid">
+        <div class="card"><h4>Bandhan Bank</h4><p>Starter lines and micro-savings rails.</p></div>
+        <div class="card"><h4>Pine Labs</h4><p>Freemium work-log device + merchant network.</p></div>
+        <div class="card"><h4>Local NGOs</h4><p>Attendance drives, training, and repayment support.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> JeevanCash. Built for measurable dignity.
+    </footer>
+  </div>
+
+  <script>
+    const att = document.getElementById('att');
+    const ont = document.getElementById('ont');
+    const sup = document.getElementById('sup');
+    const scoreEl = document.getElementById('score');
+    const bar = document.getElementById('bar');
+    const limitEl = document.getElementById('limit');
+    const upliftEl = document.getElementById('uplift');
+    const riskEl = document.getElementById('risk');
+    const attLbl = document.getElementById('attLbl');
+    const ontLbl = document.getElementById('ontLbl');
+    const supLbl = document.getElementById('supLbl');
+
+    function clamp(n,min,max){return Math.max(min,Math.min(max,n));}
+
+    function recalc(){
+      attLbl.textContent = att.value;
+      ontLbl.textContent = ont.value;
+      supLbl.textContent = sup.value;
+
+      const attendance = (att.value/30)*450;
+      const punctual = (ont.value/100)*180;
+      const confirm = (sup.value/30)*120;
+      let score = Math.round(300 + attendance + punctual + confirm);
+      score = clamp(score, 300, 950);
+      scoreEl.textContent = score;
+      bar.style.width = ((score-300)/(950-300)*100).toFixed(1) + '%';
+
+      const earnings = att.value * 600;
+      const scoreFactor = (score/950) * 0.8 + 0.6;
+      const limit = Math.round(earnings * 2.5 * scoreFactor / 100)*100;
+      limitEl.textContent = '₹' + limit.toLocaleString('en-IN');
+
+      const uplift = clamp( (att.value/30)*5 + (sup.value/30)*4, 0, 12);
+      upliftEl.textContent = '+' + uplift.toFixed(1) + '%';
+
+      const risk = clamp(8 - (score-300)/650*6, 1.2, 8);
+      const band = risk < 2 ? ' (low)' : risk < 4 ? ' (moderate)' : ' (watch)';
+      riskEl.textContent = risk.toFixed(1) + '%' + band;
+    }
+
+    function scrollToEl(sel){document.querySelector(sel).scrollIntoView({behavior:'smooth'});}
+    [att,ont,sup].forEach(el=>el.addEventListener('input',recalc));
+    recalc();
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
